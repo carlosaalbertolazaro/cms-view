@@ -17,7 +17,16 @@ export const STATUS_LABELS: Record<DocumentStatus, string> = {
 export const METADATA_LABELS: Record<string, string> = {
   reading_time: 'Tiempo de lectura',
   canonical_tag: 'Etiqueta canónica',
+  site_role: 'Uso en el sitio',
+  full_name: 'Nombre completo',
+  greeting: 'Saludo',
   headline: 'Titular profesional',
+  institution: 'Institución',
+  program: 'Programa académico',
+  profile_image: 'Archivo de foto',
+  profile_alt: 'Texto alternativo de la foto',
+  contact_intro: 'Introducción de contacto',
+  footer: 'Pie de página',
 };
 
 export const LIFECYCLE_LABELS: Record<string, string> = {
@@ -48,6 +57,34 @@ export function slugify(value: string): string {
     .trim()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
+}
+
+export function formatListItem(item: unknown): string {
+  if (typeof item === 'string') return item;
+  if (item === null || item === undefined) return '';
+  if (typeof item === 'object') {
+    try {
+      return JSON.stringify(item) ?? '';
+    } catch {
+      return '';
+    }
+  }
+  return String(item);
+}
+
+export function parseListItems(value: string): unknown[] {
+  return value.split('\n').map((line) => {
+    const candidate = line.trim();
+    if (candidate.startsWith('{') && candidate.endsWith('}')) {
+      try {
+        const parsed = JSON.parse(candidate);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed;
+      } catch {
+        // Mientras se edita un JSON incompleto se conserva el texto sin descartarlo.
+      }
+    }
+    return line;
+  });
 }
 
 export function createBlock(type: BlockType, orderIndex: number): EditorBlock {

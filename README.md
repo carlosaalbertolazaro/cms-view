@@ -7,6 +7,8 @@ Consola React + TypeScript para `cms-core-api`. Usa el material **Studio** de Ha
 - Índice de documentos con filtro por estado conservado en la URL.
 - Creación y edición de título, slug, tipo, plantilla y metadatos definidos por su contrato.
 - Constructor ordenado de `canvas_blocks`: texto, encabezados, código, imagen, cita, lista, aviso y separador.
+- Edición de la portada `LANDING_CV`, regiones del sitio y elementos estructurados de listas mediante JSON.
+- Duplicado de cualquier documento como una publicación independiente, incluidos borradores y archivados, sin mutar el original.
 - Vista dividida con una prueba de publicación en tiempo real y sincronización WebSocket con reconexión.
 - Flujo `BORRADOR → EN_REVISION → PUBLICADO → ARCHIVADO`, dictámenes reales y bloqueos de solo lectura.
 - Consulta de métricas publicadas mediante el pasamanos de `posts-api`, con rango de fechas.
@@ -17,7 +19,6 @@ Consola React + TypeScript para `cms-core-api`. Usa el material **Studio** de Ha
 Primero inicia el API y carga el seed desde `posts-api`. Después:
 
 ```powershell
-cd cms-view
 npm ci
 npm run dev
 ```

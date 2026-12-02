@@ -92,6 +92,12 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .status-label--publicado { border-color: var(--color-success); }
 .status-label--archivado { border-color: var(--color-muted); }
 .flow-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-md); }
+.editorial-tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); padding: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-ink); }
+.editorial-tabs button[aria-current='page'] { background: var(--color-ink); color: var(--color-paper); }
+.duplicate-controls { margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.duplicate-controls summary { cursor: pointer; font-weight: 500; }
+.duplicate-controls .field { margin-top: var(--space-md); }
+.duplicate-controls .button { margin-top: var(--space-md); }
 .review-report { margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
 .review-report h4 { margin: 0; font-size: var(--text-md); }
 .review-report ul { padding-left: var(--space-lg); }

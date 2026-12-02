@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Administración de la página principal y de las publicaciones.">
+    <title>Administrador | Web Dev Blog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/CSS/estilo.css">
+</head>
+<body>
+    <header>
+        <nav class="nav-container" aria-label="Navegación administrativa">
+            <a href="mi_portafolio.html" class="logo">Web Dev Blog<span> Admin</span></a>
+            <ul class="nav-links abierto"><li><a href="mi_portafolio.html">Ver sitio</a></li></ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h1>Administrador CMS</h1>
+            <p>El editor completo es <code>cms-view</code>. Estos accesos abren sus dos secciones separadas y usan la misma API, sin una segunda base de datos.</p>
+            <nav class="hero-botones" aria-label="Módulos del administrador">
+                <a class="btn-cta" href="./?view=editor&amp;kind=landing">Gestión de página principal</a>
+                <a class="btn-cta" href="./?view=editor&amp;kind=publicaciones">Gestión de publicaciones</a>
+            </nav>
+            <p><strong>Inicia el administrador:</strong> <code>npm run dev</code> desde la raíz del repositorio frontend. Después abre <code>/admin.html</code> en el puerto 5173.</p>
+        </section>
+    </main>
+</body>
+</html>

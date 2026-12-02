@@ -108,7 +108,13 @@ export const api = {
   updateDocument(documentId: string, input: DocumentInput): Promise<MutationResult> {
     return request(`/api/v1/documents/${documentId}`, {
       method: 'PUT',
-      ...jsonBody(input),
+      ...jsonBody({
+        title: input.title,
+        slug: input.slug,
+        template_id: input.template_id,
+        metadata_values: input.metadata_values,
+        canvas_blocks: input.canvas_blocks,
+      }),
     });
   },
 
@@ -128,6 +134,20 @@ export const api = {
       method: 'POST',
       headers: mutationKey(),
       ...jsonBody({ override_review_warnings: true }),
+    });
+  },
+
+  duplicateDocument(documentId: string, input: {
+    title: string;
+    slug: string;
+    template_id?: string;
+    metadata_values?: CmsDocument['metadata_values'];
+    canvas_blocks?: CanvasBlock[];
+  }): Promise<{ document_id: string; status: DocumentStatus }> {
+    return request(`/api/v1/documents/${documentId}/duplicate`, {
+      method: 'POST',
+      headers: mutationKey(),
+      ...jsonBody(input),
     });
   },
 

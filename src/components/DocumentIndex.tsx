@@ -8,6 +8,7 @@ interface DocumentIndexProps {
   loading: boolean;
   error: string;
   filter: string;
+  kind: string;
   onFilter: (status: string) => void;
   onSelect: (documentId: string) => void;
   onNew: () => void;
@@ -15,14 +16,19 @@ interface DocumentIndexProps {
 }
 
 export function DocumentIndex(props: DocumentIndexProps) {
+  const byKind = props.kind === 'landing'
+    ? props.documents.filter((document) => document.content_type === 'LANDING_CV')
+    : props.kind === 'publicaciones'
+      ? props.documents.filter((document) => document.content_type === 'DEV_BLOG')
+      : props.documents;
   const visible = props.filter
-    ? props.documents.filter((document) => document.status === props.filter)
-    : props.documents;
+    ? byKind.filter((document) => document.status === props.filter)
+    : byKind;
 
   return (
     <aside className="document-index" aria-label="Índice de documentos">
       <div className="index-heading">
-        <h2>Documentos</h2>
+        <h2>{props.kind === 'landing' ? 'Página principal' : props.kind === 'publicaciones' ? 'Publicaciones' : 'Documentos'}</h2>
         <button className="button button--quiet" type="button" onClick={props.onNew}>
           Nuevo documento
         </button>

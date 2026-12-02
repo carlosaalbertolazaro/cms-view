@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carlos Alberto | Web Dev Blog</title>
+    <link rel="stylesheet" href="/CSS/estilo.css">
+    <!-- Hallmark theme reference: Cobalt / Editorial / Clean Paper -->
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <img src="/Img/LOGO.png" alt="Logo" class="brand-logo">
+                <span class="brand-name">Carlos Alberto</span>
+            </div>
+            <nav class="site-nav">
+                <a href="#inicio">Inicio</a>
+                <a href="#sobre-mi">Sobre mí</a>
+                <a href="#articulos">Artículos</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero-section">
+            <div class="container hero-content">
+                <span class="eyebrow">Ingeniería de Software &middot; Web Dev</span>
+                <h1>Arquitectura de Aplicaciones Web y Desarrollo Moderno</h1>
+                <p>Bitácora técnica de desarrollo, CMS Core API, microservicios y buenas prácticas de ingeniería de software en UPChiapas.</p>
+                <div class="hero-actions">
+                    <a href="#articulos" class="btn btn-primary">Explorar Artículos</a>
+                    <a href="#sobre-mi" class="btn btn-secondary">Conocer al Autor</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="sobre-mi" class="section about-section">
+            <div class="container about-grid">
+                <div class="about-image-wrapper">
+                    <img src="/Img/fotomia.jpeg" alt="Carlos Alberto" class="profile-photo">
+                </div>
+                <div class="about-text">
+                    <h2>Sobre Mí</h2>
+                    <p>Soy estudiante de ingeniería y desarrollador apasionado por la creación de sistemas robustos, arquitecturas API-First, contenedores y experiencias web de alta calidad.</p>
+                    <div class="tech-stack">
+                        <span><img src="/Img/python.png" alt="Python"> Python / FastAPI</span>
+                        <span><img src="/Img/csharp.png" alt="C#"> C# .NET</span>
+                        <span><img src="/Img/Docker.jpeg" alt="Docker"> Docker</span>
+                        <span><img src="/Img/css.png" alt="CSS"> HTML / CSS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="articulos" class="section posts-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Artículos Publicados</h2>
+                    <p>Contenido técnico verificado y respaldado por nuestro CMS Core API.</p>
+                </div>
+                <div class="posts-grid" id="posts-container">
+                    <!-- Los posts se cargarán dinámicamente o estáticamente -->
+                    <article class="post-card">
+                        <span class="post-tag">Arquitectura API-First</span>
+                        <h3>Diseño y Contratos en CMS Core</h3>
+                        <p>Cómo estructurar entidades inmutables, estados operativos y validaciones estrictas con Pydantic y FastAPI.</p>
+                        <a href="#" class="read-more">Leer artículo &rarr;</a>
+                    </article>
+                    <article class="post-card">
+                        <span class="post-tag">Contenedores</span>
+                        <h3>Orquestación con Docker en Entornos Web</h3>
+                        <p>Buenas prácticas para el despliegue de servicios distribuidos sin fricción en infraestructura moderna.</p>
+                        <a href="#" class="read-more">Leer artículo &rarr;</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 Carlos Alberto Láscaro. Todos los derechos reservados.</p>
+            <p class="hallmark-credit">Diseñado bajo los estándares de ingeniería y calidad Hallmark.</p>
+        </div>
+    </footer>
+</body>
+</html>

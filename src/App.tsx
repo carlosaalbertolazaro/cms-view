@@ -19,6 +19,7 @@ export function App() {
   const view = query.get('view') === 'metrics' ? 'metrics' : 'editor';
   const selectedId = query.get('document') || '';
   const filter = query.get('status') || '';
+  const editorialKind = query.get('kind') || '';
   const mobilePane = query.get('pane') || 'editor';
 
   const [documents, setDocuments] = useState<DocumentSummary[]>([]);
@@ -66,7 +67,13 @@ export function App() {
       setDocuments(documentItems);
       setTemplates(templateItems);
       if (!currentQuery().get('document') && documentItems[0]) {
-        navigate({ document: documentItems[0].document_id }, true);
+        const kind = currentQuery().get('kind');
+        const matching = kind === 'landing'
+          ? documentItems.find((item) => item.content_type === 'LANDING_CV')
+          : kind === 'publicaciones'
+            ? documentItems.find((item) => item.content_type === 'DEV_BLOG')
+            : documentItems[0];
+        if (matching) navigate({ document: matching.document_id }, true);
       }
     } catch (reason) {
       setIndexError((reason as Error).message);
@@ -81,7 +88,14 @@ export function App() {
     let active = true;
     setDocumentError('');
     if (!selectedId) {
-      if (templates.length) setDraft(blankDocument(templates.find((template) => template.is_default) || templates[0]));
+      if (templates.length) {
+        const template = editorialKind === 'landing'
+          ? templates.find((item) => item.target_type === 'LANDING_CV')
+          : editorialKind === 'publicaciones'
+            ? templates.find((item) => item.target_type === 'DEV_BLOG')
+            : undefined;
+        setDraft(blankDocument(template || templates.find((item) => item.is_default) || templates[0]));
+      }
       else setDraft(null);
       lastDelta.current = '';
       return () => { active = false; };
@@ -104,7 +118,7 @@ export function App() {
         if (active) setDocumentLoading(false);
       });
     return () => { active = false; };
-  }, [selectedId, templates, documentReloadKey]);
+  }, [selectedId, templates, documentReloadKey, editorialKind]);
 
   const refreshDocument = useCallback(async (documentId: string) => {
     const [document, items] = await Promise.all([api.getDocument(documentId), api.listDocuments()]);
@@ -206,6 +220,31 @@ export function App() {
     }
   };
 
+  const duplicateDocument = async (title: string, slug: string) => {
+    if (!draft?.document_id) return;
+    setBusy(true);
+    setDocumentError('');
+    setNotice('');
+    try {
+      const current = toDocumentInput(draft);
+      const copy = await api.duplicateDocument(draft.document_id, {
+        title,
+        slug,
+        template_id: current.template_id,
+        metadata_values: current.metadata_values,
+        canvas_blocks: current.canvas_blocks,
+      });
+      navigate({ document: copy.document_id, pane: 'editor' });
+      await loadIndex();
+      setDirty(false);
+      setNotice('Copia publicada con identidad propia; el documento original no cambió.');
+    } catch (reason) {
+      setDocumentError((reason as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main-content">Saltar al contenido</a>
@@ -225,6 +264,10 @@ export function App() {
           <MetricsView documents={documents} selectedId={selectedId} onSelect={(documentId) => navigate({ document: documentId })} />
         ) : (
           <>
+            <nav className="editorial-tabs" aria-label="Secciones del administrador">
+              <button className="button button--quiet" type="button" aria-current={editorialKind === 'landing' ? 'page' : undefined} onClick={() => navigate({ kind: 'landing', document: null, status: null, view: null })}>Gestión de página principal</button>
+              <button className="button button--quiet" type="button" aria-current={editorialKind === 'publicaciones' ? 'page' : undefined} onClick={() => navigate({ kind: 'publicaciones', document: null, status: null, view: null })}>Gestión de publicaciones</button>
+            </nav>
             <nav className="mobile-tabs" aria-label="Zonas de la mesa editorial">
               {[['documents', 'Documentos'], ['editor', 'Editor'], ['preview', 'Vista previa']].map(([pane, label]) => (
                 <button key={pane} type="button" aria-current={mobilePane === pane ? 'true' : undefined} onClick={() => navigate({ pane })}>{label}</button>
@@ -237,6 +280,7 @@ export function App() {
                 loading={indexLoading}
                 error={indexError}
                 filter={filter}
+                kind={editorialKind}
                 onFilter={(status) => navigate({ status: status || null })}
                 onSelect={(documentId) => navigate({ document: documentId, pane: 'editor' })}
                 onNew={() => navigate({ document: null, pane: 'editor' })}
@@ -261,6 +305,7 @@ export function App() {
                     onPublish={() => void runMutation(() => api.publishDocument(draft.document_id), 'Documento publicado; el estado ya está confirmado por el API.')}
                     onArchive={() => void runMutation(() => api.archiveDocument(draft.document_id), 'Documento archivado; su contenido quedó en solo lectura.')}
                     onDelete={() => void deleteDocument()}
+                    onDuplicate={(title, slug) => void duplicateDocument(title, slug)}
                   />
                   <PreviewPanel document={draft} socketState={draft.document_id ? socketState : 'offline'} />
                 </>

@@ -3,3 +3,6 @@ dist/
 .hallmark/render/
 .hallmark/shots/
 *.local
+.env
+.env.*
+!.env.example

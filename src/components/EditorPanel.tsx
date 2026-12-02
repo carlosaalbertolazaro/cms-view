@@ -1,5 +1,5 @@
 import type { BlockType, EditorBlock, EditorDocument, Template } from '../types';
-import { BLOCK_LABELS, createBlock, editableDocument, METADATA_LABELS, metadataContract, normalizeOrder, slugify } from '../editor-utils';
+import { BLOCK_LABELS, createBlock, editableDocument, formatListItem, METADATA_LABELS, metadataContract, normalizeOrder, parseListItems, slugify } from '../editor-utils';
 import { FlowControls } from './FlowControls';
 
 interface EditorPanelProps {
@@ -15,6 +15,7 @@ interface EditorPanelProps {
   onPublish: () => void;
   onArchive: () => void;
   onDelete: () => void;
+  onDuplicate: (title: string, slug: string) => void;
 }
 
 function payloadText(block: EditorBlock, key: string): string {
@@ -226,10 +227,17 @@ export function EditorPanel(props: EditorPanelProps) {
                 </>
               )}
               {block.block_type === 'LIST' && (
-                <div className="field">
-                  <label htmlFor={`${block._key}-items`}>Elementos, uno por línea</label>
-                  <textarea id={`${block._key}-items`} rows={5} value={(Array.isArray(block.content_payload.items) ? block.content_payload.items : []).join('\n')} onChange={(event) => patchPayload(index, { items: event.target.value.split('\n') })} />
-                </div>
+                <>
+                  <div className="field">
+                    <label htmlFor={`${block._key}-title`}>Título de la lista <span>opcional</span></label>
+                    <input id={`${block._key}-title`} value={payloadText(block, 'title')} onChange={(event) => patchPayload(index, { title: event.target.value })} />
+                  </div>
+                  <div className="field">
+                    <label htmlFor={`${block._key}-items`}>Elementos, uno por línea</label>
+                    <textarea id={`${block._key}-items`} rows={8} value={(Array.isArray(block.content_payload.items) ? block.content_payload.items : []).map(formatListItem).join('\n')} onChange={(event) => patchPayload(index, { items: parseListItems(event.target.value) })} />
+                    <small>Para elementos con varios campos, escribe un objeto JSON por línea; por ejemplo, {JSON.stringify({ name: 'Nuevo lenguaje', image: 'logo.png', alt: 'Logo' })}.</small>
+                  </div>
+                </>
               )}
               {block.block_type === 'IMAGE' && (['url', 'alt', 'caption'] as const).map((key) => (
                 <div className="field" key={key}>
@@ -237,6 +245,21 @@ export function EditorPanel(props: EditorPanelProps) {
                   <input id={`${block._key}-${key}`} type={key === 'url' ? 'url' : 'text'} value={payloadText(block, key)} onChange={(event) => patchPayload(index, { [key]: event.target.value })} />
                 </div>
               ))}
+              {document.content_type === 'LANDING_CV' && (
+                <div className="field">
+                  <label htmlFor={`${block._key}-region`}>Región de la portada</label>
+                  <select id={`${block._key}-region`} value={String(block.style_config?.region || '')} onChange={(event) => patchBlock(index, { ...block, style_config: { ...block.style_config, region: event.target.value } })}>
+                    <option value="">Sin región asignada</option>
+                    <option value="bio">Sobre mí</option>
+                    <option value="languages">Lenguajes</option>
+                    <option value="projects">Proyectos</option>
+                    <option value="events">Eventos</option>
+                    <option value="certifications">Certificaciones</option>
+                    <option value="contact">Contacto</option>
+                  </select>
+                  <small>La región determina qué parte del portafolio usa este bloque; las listas de una misma región se combinan.</small>
+                </div>
+              )}
               {block.block_type !== 'DIVIDER' && (
                 <div className="field">
                   <label htmlFor={`${block._key}-alignment`}>Alineación</label>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { EditorBlock, EditorDocument } from '../types';
-import { formatDate } from '../editor-utils';
+import { formatDate, formatListItem } from '../editor-utils';
 
 function text(payload: Record<string, unknown>, key: string): string {
   return typeof payload[key] === 'string' ? String(payload[key]) : '';
@@ -66,8 +66,8 @@ function PreviewBlock({ block }: { block: EditorBlock }) {
         </blockquote>
       );
     case 'LIST': {
-      const items = Array.isArray(payload.items) ? payload.items.filter((item) => typeof item === 'string') : [];
-      return <ul>{items.map((item, index) => <li key={index}>{String(item)}</li>)}</ul>;
+      const items = Array.isArray(payload.items) ? payload.items : [];
+      return <ul>{items.map((item, index) => <li key={index}>{formatListItem(item)}</li>)}</ul>;
     }
     case 'CALLOUT':
       return (
